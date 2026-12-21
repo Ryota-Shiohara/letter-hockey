@@ -9,7 +9,8 @@ module lcd_tb;
     reg [7:0] received;
     integer bits;
     always #4 clk = ~clk;
-    fpga_top dut(.clk_125mhz(clk), .btn(btn), .sw(4'b0), .lcd(lcd), .led(led));
+    hockey_system dut(.clk_125mhz(clk), .btn(btn), .sw(4'b0), .lcd(lcd), .led(led),
+                      .keys(16'b0), .counts(16'b0));
 
     always @(posedge lcd[3]) if (!lcd[0]) begin
         received = {received[6:0], lcd[1]};

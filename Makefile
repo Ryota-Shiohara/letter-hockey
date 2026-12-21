@@ -7,12 +7,20 @@ VS = soft/versus/versus.c soft/versus/versus_view.c soft/versus/versus_io.c
 SOLO = soft/solo/solo.c soft/solo/solo_view.c soft/solo/solo_io.c
 MOCK = tests/common/mock_devices.c
 
-.PHONY: test common lcd lcd-rtl versus solo integration
+.PHONY: test common lcd lcd-rtl devices devices-rtl versus solo integration
 test: common versus solo integration
 
-common: tests/common/field_test.c $(CORE) soft/common/keypad.c soft/common/rotary_enc.c | lcd
+common: tests/common/field_test.c $(CORE) | lcd devices
 	$(CC) $(CFLAGS) $^ -o tests/common/field_test.exe
 	./tests/common/field_test.exe
+
+devices: tests/common/devices_test.c soft/common/keypad.c soft/common/rotary_enc.c soft/common/input.c
+	$(CC) $(CFLAGS) -DDEVICE_TEST $^ -o tests/common/devices_test.exe
+	./tests/common/devices_test.exe
+
+devices-rtl: soft/program.dat
+	iverilog -g2005 -s devices_tb -o tests/common/devices_tb.exe hard/top.v hard/mips.v hard/multdiv.v hard/parts.v hard/common/*.v hard/versus/versus_io.v hard/solo/solo_io.v tests/common/devices_tb.v
+	cd soft && vvp ../tests/common/devices_tb.exe
 
 lcd: tests/common/lcd_test.c soft/common/board.c $(VIEW)
 	$(CC) $(CFLAGS) -DLCD_TEST $^ -o tests/common/lcd_test.exe

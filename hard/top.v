@@ -13,16 +13,33 @@ module fpga_top (
 	input			clk_125mhz,
 	input		[3:0]	sw,
 	input		[3:0]	btn,
-	output 	reg	[3:0]	led,
+	output		[3:0]	led,
 	output		[7:0]	lcd,
-	output	reg	[7:0]	ioa,
-	output	reg	[7:0]	iob
+	output		[7:0]	ioa,
+	output		[7:0]	iob
+);
+// LCD-only build until each mode's pin assignments are confirmed.
+assign ioa = 8'hzz;
+assign iob = 8'hzz;
+hockey_system system_core(
+    .clk_125mhz(clk_125mhz), .sw(sw), .btn(btn), .led(led), .lcd(lcd),
+    .keys(16'b0), .counts(16'b0)
+);
+endmodule
+
+// Mode wrappers connect their *_io module to these logical input slots.
+module hockey_system(
+    input clk_125mhz,
+    input [3:0] sw, btn,
+    input [15:0] keys, counts,
+    output reg [3:0] led,
+    output [7:0] lcd,
+    output reg clk_62p5mhz,
+    output reset
 );
 wire	[31:0]	pc, instr, readdata, readdata0, readdata1, writedata, dataadr;
 wire	[3:0]	byteen;
-wire		reset;
 wire		memwrite, memtoregM, swc, cs0, cs1, cs2, cs3, cs4, cs5, irq;
-reg		clk_62p5mhz;
 
 /* Reset when two buttons are pushed */
 assign	reset	= btn[0] & btn[1];
@@ -41,10 +58,14 @@ assign	cs0	= dataadr <  32'hff00;
 assign	cs1	= dataadr == 32'hff04;
 assign	cs2	= dataadr == 32'hff08;
 assign  cs3     = dataadr == 32'hff0c;
+assign  cs4     = dataadr == 32'hff10;
+assign  cs5     = dataadr == 32'hff14;
 
 /* LCD read bit 0: SPI busy while chip select is asserted. */
 assign	readdata	= cs0 ? readdata0 : cs1 ? readdata1 :
-                          cs3 ? {31'b0, ~lcd[0]} : 0;
+                          cs3 ? {31'b0, ~lcd[0]} :
+                          cs4 ? {16'b0, keys} :
+                          cs5 ? {16'b0, counts} : 0;
 
 /* Memory module (@125MHz) */
 mem mem (clk_125mhz, reset, cs0 & memwrite, pc[15:2], dataadr[15:2], instr, 
