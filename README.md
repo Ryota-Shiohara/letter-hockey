@@ -37,7 +37,7 @@ make integration                 # 両モードの遷移・実機入口のC構�
 1. `make lcd` で初期化コマンド、転送中の待機、2画面分の画素順をPCで検証する。`make test` にも含まれる。
 2. 実験用Linux環境で `make -C soft` を実行する。Icarus Verilogがあれば、続けてルートで `make lcd-rtl` を実行し、CPUバスにテスト値を与えてLCD端子のSPI波形を検証できる。
 3. [接続仕様](docs/wiring.md)を確認し、更新した `hard/top.v` と新しい `soft/program.dat` を組み合わせてFPGAをビルドする。旧回路ではLCDの転送中フラグが読めない。
-4. リセット解除後に `LETTERHOCKEY` が表示され、SW0で `VS  2P` と `SOLO 1P` が切り替わることを確認する。BTN2で開始し、板と動く文字、得点表示を確認する。結果画面ではBTN3でタイトルに戻る。
+4. リセット解除後に `LETTERHOCKEY` が表示され、SW0で `VS  2P` と `SOLO 1P` が切り替わることを確認する。BTN3で開始し、板と動く文字、得点表示を確認する。結果画面ではBTN0でタイトルに戻る。
 
 ### キーパッド・ロータリーエンコーダの動作確認（A）
 

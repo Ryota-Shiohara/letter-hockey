@@ -9,6 +9,27 @@ static Field approach(int y) {
 }
 
 int main(void) {
+    Field hit = approach(32);
+    hit.ball.x -= 2;
+    field_input(&hit, &(Input){{1,0}, {0,0}});
+    field_step(&hit);
+    assert(!hit.at_paddle && hit.strike_steps == 0);
+    field_input(&hit, &(Input){{-2,3}, {0,0}});
+    field_input(&hit, &(Input){{1,0}, {0,0}});
+    field_step(&hit);
+    assert(hit.at_paddle && hit.strike_steps == -1);
+    field_input(&hit, &(Input){{4,0}, {'A',0}});
+    assert(hit.strike_steps == -1);
+    assert(field_step(&hit).type == EV_HIT);
+    assert(hit.strike_steps == 0 && hit.ball.vx == -2 && hit.ball.vy == 2);
+
+    field_serve(&hit, VERSUS, P2);
+    hit.ball = (Ball){9, 30, -2, 2, '7'};
+    field_input(&hit, &(Input){{-3,2}, {0,0}});
+    field_step(&hit);
+    assert(hit.at_paddle && hit.strike_steps == 2);
+    assert(field_step(&hit).type == EV_MISS && hit.strike_steps == 0);
+
     Field f = approach(20);
     char held[2] = {0};
     RawInput raw = {{0, 0}, {'A', 0}};

@@ -36,7 +36,7 @@ void main(void) {
         prev = sw;
         if (!presenting && last != ticks) {
             last = ticks;
-            app_tick(&app, (sw & 1) ? SOLO : VERSUS, pending & 64, pending & 128);
+            app_tick(&app, (sw & 1) ? SOLO : VERSUS, pending & (1u << 7), pending & (1u << 4));
             pending = 0;
             app_draw(&app);
             presenting = 1;

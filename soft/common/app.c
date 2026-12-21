@@ -30,7 +30,7 @@ void app_draw(const App *app) {
         draw_text(0, 4, "LETTERHOCKEY");
         draw_text(16, 20, app->selected == VERSUS ? "VS  2P" : "SOLO 1P");
         draw_text(4, 32, app->selected == VERSUS ? "2KYPD 2ENC" : "1KYPD 1ENC");
-        draw_text(8, 48, "BTN2 START");
+        draw_text(8, 48, "BTN3 START");
     } else if (app->selected == VERSUS) {
         versus_draw(&app->field, app->scene == RESULT);
     } else {

@@ -23,6 +23,7 @@ typedef struct {
     Player receiver;
     int at_paddle;     /* 着弾してキー受付中なら1 */
     char strike_key;    /* 受付中の最初の押下。未入力は '\0' */
+    int strike_steps;   /* 受け手の1更新分の回転差分。着弾時に固定 */
 } Field;
 
 typedef struct {
