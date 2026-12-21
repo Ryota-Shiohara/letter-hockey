@@ -11,7 +11,7 @@ static Field approach(int y) {
 int main(void) {
     Field f = approach(20);
     char held[2] = {0};
-    Input raw = {{0, 0}, {'A', 0}};
+    RawInput raw = {{0, 0}, {'A', 0}};
     Input press = input_edges(&raw, held);
     field_input(&f, &press);
     assert(field_step(&f).type == EV_NONE && f.at_paddle && !f.strike_key);

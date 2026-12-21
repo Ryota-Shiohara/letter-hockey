@@ -5,6 +5,10 @@
 #include "common/display.c"
 #include "common/app.c"
 #include "common/board.c"
+#include "common/keypad.c"
+#include "common/rotary_enc.c"
+#include "versus/versus_io.c"
+#include "solo/solo_io.c"
 #include "versus/versus.c"
 #include "versus/versus_view.c"
 #include "solo/solo.c"
@@ -34,7 +38,7 @@ void main(void) {
             app_draw(&app);
             board_present();
         }
-        Input raw = board_sample();
+        RawInput raw = app_read_input(&app);
         Input input = input_edges(&raw, held);
         if (app.scene == PLAYING) field_input(&app.field, &input);
     }

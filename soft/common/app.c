@@ -1,5 +1,9 @@
 #include "internal.h"
 
+RawInput app_read_input(const App *app) {
+    return app->selected == VERSUS ? versus_read_input() : solo_read_input();
+}
+
 void app_tick(App *app, Mode selected, int start, int back) {
     Field *f = &app->field;
     if (app->scene == RESULT && back) app->scene = TITLE;

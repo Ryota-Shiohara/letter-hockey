@@ -21,6 +21,8 @@ int main(int argc, char **argv) {
     field_input(&app.field, &(Input){{1,0}, {0,0}});
     for (int i = 0; i < 20; ++i) app_tick(&app, VERSUS, 0, 0);
     assert(app.field.at_paddle && app.selected == SOLO);
+    RawInput raw = app_read_input(&app);
+    assert(raw.key[P1] == '0' && raw.key[P2] == 0);
     if (argc > 1) preview(&app);
     field_input(&app.field, &(Input){{0,0}, {app.field.ball.symbol,0}});
     app_tick(&app, SOLO, 0, 0);
@@ -37,6 +39,8 @@ int main(int argc, char **argv) {
     app_tick(&app, VERSUS, 1, 0);
     for (int i = 0; i < 105; ++i) app_tick(&app, SOLO, 0, 0);
     assert(app.scene == RESULT && app.selected == VERSUS);
+    raw = app_read_input(&app);
+    assert(raw.key[P2] == 'F' && raw.steps[P2] == -1);
     if (argc > 1) preview(&app);
     (void)argv;
     return 0;
