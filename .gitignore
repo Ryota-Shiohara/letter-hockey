@@ -1,0 +1,12 @@
+/tests/**/*.exe
+/soft/*.o
+/soft/program.*
+/hard/*.bit
+/hard/*.xpr
+/hard/*.cache/
+/hard/*.hw/
+/hard/*.srcs/
+/hard/*.ip_user_files/
+.Xil/
+*.jou
+*.log
