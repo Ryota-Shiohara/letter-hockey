@@ -1,4 +1,4 @@
-// B: logical device slots only. No physical pin assignments yet.
+// B: ID 0 = P1, ID 1 = P2. versus_top.v maps these slots to the Pmod connectors.
 module versus_io(
     input wire clk, reset,
     input wire [7:0] rows, enc,
