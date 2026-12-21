@@ -26,20 +26,24 @@ void main(void) {
     volatile unsigned int *buttons = (volatile unsigned int *)0xff04;
     unsigned int prev = *buttons, pending = 0;
     board_display_init();
+    app.selected = (*buttons & 1) ? SOLO : VERSUS;
+    app_draw(&app);
+    int presenting = 1;
     unsigned int last = ticks;
     for (;;) {
         unsigned int sw = *buttons;
         pending |= sw & ~prev;
         prev = sw;
-        if (last != ticks) {
+        if (!presenting && last != ticks) {
             last = ticks;
             app_tick(&app, (sw & 1) ? SOLO : VERSUS, pending & 64, pending & 128);
             pending = 0;
             app_draw(&app);
-            board_present();
+            presenting = 1;
         }
         RawInput raw = app_read_input(&app);
         Input input = input_edges(&raw, held);
         if (app.scene == PLAYING) field_input(&app.field, &input);
+        if (presenting && board_present_step()) presenting = 0;
     }
 }

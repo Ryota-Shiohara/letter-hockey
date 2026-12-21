@@ -42,7 +42,9 @@ assign	cs1	= dataadr == 32'hff04;
 assign	cs2	= dataadr == 32'hff08;
 assign  cs3     = dataadr == 32'hff0c;
 
-assign	readdata	= cs0 ? readdata0 : cs1 ? readdata1 : 0;
+/* LCD read bit 0: SPI busy while chip select is asserted. */
+assign	readdata	= cs0 ? readdata0 : cs1 ? readdata1 :
+                          cs3 ? {31'b0, ~lcd[0]} : 0;
 
 /* Memory module (@125MHz) */
 mem mem (clk_125mhz, reset, cs0 & memwrite, pc[15:2], dataadr[15:2], instr, 
@@ -58,7 +60,7 @@ always @ (posedge clk_62p5mhz or posedge reset)
 	if (reset)			led	<= 0;
 	else if (cs2 && memwrite)	led	<= writedata[3:0];
 
-spi spi Cclk_62p5mhz, reset, cs3 && memwrite, writedata[9:0], led);
+spi spi (clk_62p5mhz, reset, cs3 && memwrite, writedata[9:0], lcd);
 
 endmodule
 
